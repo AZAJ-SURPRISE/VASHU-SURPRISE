@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission: VASHU Ko Manana 💗</title>
+<style>
+*{box-sizing:border-box}
+:root{--pink:#ff5c98;--deep:#c52d6b;--ink:#642a46}
+body{margin:0;min-height:100vh;overflow-x:hidden;display:grid;place-items:center;padding:18px;
+font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);
+background:linear-gradient(135deg,#fff0f6,#ffd9e9,#fff7fb);background-size:250% 250%;animation:bg 13s ease infinite}
+@keyframes bg{50%{background-position:100% 100%}}
+.card{width:min(100%,470px);padding:27px 23px;text-align:center;background:#ffffffed;border:1px solid white;
+border-radius:29px;box-shadow:0 18px 60px #a92e6424;position:relative;z-index:2;animation:enter .7s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+.tag{display:inline-block;border-radius:99px;background:#fff0f6;color:#bd3a70;padding:7px 13px;font-size:12px;font-weight:800;letter-spacing:.5px}
+h1{font: bold clamp(29px,8vw,39px) Georgia,serif;color:var(--deep);margin:13px 0 8px}
+p{line-height:1.6;margin:10px 0}
+.big{font-size:57px;display:block;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.13) rotate(-5deg)}}
+.panel{background:#fff1f7;border:1px solid #ffe0ed;border-radius:20px;padding:17px;margin:17px 0;line-height:1.65}
+button{border:0;border-radius:99px;padding:13px 18px;font-size:15px;font-weight:750;cursor:pointer;transition:.18s}
+button:active{transform:scale(.96)}
+button:hover{transform:translateY(-2px)}
+.main{background:linear-gradient(135deg,#ff78a8,#e83e7d);color:white;box-shadow:0 8px 18px #e83e7d35}
+.soft{background:#fff0f6;color:#b8326b;border:1px solid #ffd7e7}
+.buttons{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:17px}
+.step{display:none;animation:pop .4s ease both}
+.step.active{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.small{font-size:12px;color:#a16e84;margin-top:20px}
+#toast{min-height:25px;color:#b52f68;font-weight:700;margin-top:13px}
+.progress{height:7px;background:#ffe2ee;border-radius:99px;overflow:hidden;margin:18px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff91b8,#e83e7d);transition:width .5s}
+.float{position:fixed;bottom:-45px;z-index:1;pointer-events:none;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+.no{position:relative}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="tag">A VERY IMPORTANT MESSAGE FOR VASHU</div>
+  <div class="progress"><span id="bar"></span></div>
+
+  <section class="step active" id="s0">
+    <span class="big">🚨</span>
+    <h1>Attention VASHU!</h1>
+    <p>Ek emergency meeting bulayi gayi hai…</p>
+    <div class="panel">Agenda: <b>Ek cute si ladki ka gussa kam karna</b> 😭<br>Suspect: Tumhara woh pagal insaan jo tumhe bahut miss kar raha hai. ❤️</div>
+    <button class="main" onclick="go(1)">Meeting join karo 🙈</button>
+  </section>
+
+  <section class="step" id="s1">
+    <span class="big">📩</span>
+    <h1>Secret message!</h1>
+    <p>VASHU, tumhare liye ek special message aaya hai.</p>
+    <div class="panel" id="letter">🔒 Message locked hai. Open karne ke liye thoda sa pyaar chahiye…</div>
+    <button class="main" onclick="unlock()">Open message 💌</button>
+    <div id="afterUnlock" style="display:none">
+      <p><b>Sorry Baby 🥺❤️</b><br>Mujhse galti hui ho toh dil se sorry. Tumhari feelings mere liye important hain. Main tumhe hurt nahi karna chahta tha.</p>
+      <button class="main" onclick="go(2)">Aage dekho 👀</button>
+    </div>
+  </section>
+
+  <section class="step" id="s2">
+    <span class="big">🤔</span>
+    <h1>Ek chhota sa survey</h1>
+    <p>Abhi VASHU kitna gussa hai?</p>
+    <div class="buttons">
+      <button class="soft" onclick="survey('Thoda sa gussa? Chalo, hope abhi baaki hai 😅')">😒 Thoda sa</button>
+      <button class="soft" onclick="survey('Itna gussa? Main apni apology ki extra copy le aata hoon 😭')">😤 Bahut zyada</button>
+      <button class="soft" onclick="survey('Oh no! Emergency mein 2 chocolate aur 1 hug bheje ja rahe hain 🍫🤗')">🔥 1000%</button>
+    </div>
+    <div id="toast"></div>
+    <button class="main" onclick="go(3)">Next surprise 🎁</button>
+  </section>
+
+  <section class="step" id="s3">
+    <span class="big">🐻</span>
+    <h1>Official apology bear</h1>
+    <div class="panel">🐻: "VASHU ji, meri taraf se ek request hai…<br>Is bechare ko ek chance de do. Iska dimaag kabhi-kabhi hang ho jaata hai, par dil tumhare liye full-time kaam karta hai!" 😂❤️</div>
+    <p>Waise ek virtual hug accept karogi?</p>
+    <div class="buttons">
+      <button class="main" onclick="go(4);burst()">Hug accepted 🤗</button>
+      <button class="soft" onclick="hugNo()">Abhi nahi 😌</button>
+    </div>
+    <div id="hugNote" class="small"></div>
+  </section>
+
+  <section class="step" id="s4">
+    <span class="big">🥹💗</span>
+    <h1>Last thing, VASHU…</h1>
+    <div class="panel">Main tumhe force nahi karunga ki abhi hi maan jao. Bas itna kehna hai ki tum mere liye special ho. Jab tumhara mann ho, tab baat kar lena.<br><br><b>Sorry Baby 🥺❤️</b></div>
+    <p>Ek smile mil sakti hai? Bas chhoti si wali. 😊</p>
+    <button class="main" onclick="smile()">Theek hai, ek smile 😊</button>
+    <div id="final" style="display:none;margin-top:17px;font-size:19px;font-weight:800;color:#c52d6b">Yesss! Smile detected! 😍<br>Mission thoda successful hua! 💗</div>
+    <div class="small">Made with love, a little pagalpan, and lots of sorry. 💌</div>
+  </section>
+</main>
+<script>
+let current=0;
+function go(n){document.getElementById('s'+current).classList.remove('active');current=n;document.getElementById('s'+n).classList.add('active');document.getElementById('bar').style.width=(n/4*100)+'%';}
+function unlock(){document.getElementById('letter').textContent='💌 "VASHU, tumhari narazgi samajh sakta hoon. I am genuinely sorry. Tumhari smile aur tumhara sukoon dono important hain."';document.getElementById('afterUnlock').style.display='block';}
+function survey(msg){document.getElementById('toast').textContent=msg;}
+function hugNo(){document.getElementById('hugNote').textContent='No pressure! Bear patiently wait karega. 🐻❤️';}
+function smile(){document.getElementById('final').style.display='block';burst();}
+function burst(){for(let i=0;i<24;i++){setTimeout(()=>{let e=document.createElement('span');e.className='float';e.textContent=['💗','💕','✨','🌸','❤️'][i%5];e.style.left=Math.random()*100+'vw';e.style.fontSize=(20+Math.random()*20)+'px';e.style.animationDuration=(3+Math.random()*2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),5500)},i*45)}}
+setInterval(()=>{let e=document.createElement('span');e.className='float';e.textContent=['💗','✨','🌸'][Math.floor(Math.random()*3)];e.style.left=Math.random()*100+'vw';e.style.fontSize='20px';e.style.animationDuration='8s';document.body.appendChild(e);setTimeout(()=>e.remove(),8500)},850);
+</script>
+</body>
+</html>
